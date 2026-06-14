@@ -1,0 +1,36 @@
+
+[build-system]
+requires = ["setuptools>=61.0.0", "cython>=3.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "system-kv-cache"
+version = "1.0.0"
+authors = [
+    { name = "Pankaj Salunke", email = "pankajsalunke05112000@gmail.com" }
+]
+description = "An ultra-fast, in-process C++17 accelerated Key-Value cache for Python."
+readme = "README.md"
+requires-python = ">=3.9"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: C++",
+    "Operatiniog System :: OS Independent",
+    "Topic :: Database",
+]
+dependencies = [
+    "cython>=3.2.5",
+    "psutil>=7.2.2",
+    "setuptools>=82.0.1",
+    "wheel>=0.47.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# Setup cibuildwheel matrix boundaries to catch potential zero-allocation edge bugs
+[tool.cibuildwheel]
+build-verbosity = 1
+test-requires = "pytest"
+# Skips unsupported legacy architectures
+skip = ["cp36*", "cp37*", "cp38*", "pp*"]
